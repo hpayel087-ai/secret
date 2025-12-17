@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Shonaaa 🖤</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #0b0210, #000000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    color: white;
+}
+
+/* Mobile phone card */
+.phone {
+    width: 100%;
+    max-width: 380px;
+    height: 680px;
+    background: linear-gradient(180deg, #1a001f, #050008);
+    border-radius: 30px;
+    box-shadow: 0 0 60px rgba(255,0,120,0.15);
+    padding: 25px;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 2;
+}
+
+/* Lock screen */
+.lock {
+    text-align: center;
+}
+
+.lock h2 {
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 14px;
+    border: none;
+    outline: none;
+    font-size: 18px;
+    background: #120014;
+    color: white;
+    text-align: center;
+    letter-spacing: 3px;
+}
+
+button {
+    margin-top: 15px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(90deg, #ff2f92, #ff0066);
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.error {
+    margin-top: 10px;
+    color: #ff9ecf;
+    font-size: 14px;
+}
+
+/* Message screen */
+.card {
+    display: none;
+    text-align: center;
+    margin-top: 120px;
+}
+
+.title {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.message {
+    font-size: 16px;
+    line-height: 1.6;
+    opacity: 0.95;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    animation: floatUp 7s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+}
+
+/* Hidden YouTube */
+iframe {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+    <div class="lock" id="lockBox">
+        <h2>🔒 Unlock baby</h2>
+        <input type="password" id="password" placeholder="•••••••">
+        <button onclick="checkPassword()">Open 🖤</button>
+        <div class="error" id="error"></div>
+    </div>
+
+    <div class="card" id="cardBox">
+        <div class="title">Babyyyyyyy 🖤</div>
+        <div class="message">
+            hum ko maf kardo baby 😚😚😚😚<br><br>
+            ami tomake kub bhalobashii 😚😚😚❤️💗💗❤️😚😚😚😚😚
+        </div>
+    </div>
+
+</div>
+
+<!-- Tum Ho song (YouTube – safe for Vercel) -->
+<iframe id="song"
+src="https://www.youtube.com/embed/Umqb9KENgmk?enablejsapi=1&autoplay=1&loop=1&playlist=Umqb9KENgmk">
+</iframe>
+
+<script>
+function checkPassword() {
+    let pass = document.getElementById("password").value;
+    if (pass === "shonaaa") {
+        document.getElementById("lockBox").style.display = "none";
+        document.getElementById("cardBox").style.display = "block";
+        startHearts();
+        document.getElementById("song").src += ""; // triggers play after tap
+    } else {
+        document.getElementById("error").innerText = "Wrong password baby 🥺";
+    }
+}
+
+function startHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 22 + 14) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 7000);
+    }, 350);
+}
+</script>
+
+</body>
+</html>
